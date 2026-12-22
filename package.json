@@ -1,0 +1,75 @@
+{
+  "name": "dsh-pet-live2d-lan",
+  "version": "3.7.0-lan.1",
+  "description": "Live2D 桌宠插件（联机版）：在 dsh-pet-live2d 基础上加入局域网/远程房间串门、聊天、互动与宠物气泡。",
+  "icon": "./icon.png",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "live2d",
+    "desktop-pet",
+    "桌宠",
+    "lan",
+    "room"
+  ],
+  "files": [
+    "lib",
+    "src",
+    "docs",
+    "pets",
+    "locale",
+    "icon.png",
+    "cordis.patch.yml",
+    "screenshots.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./desktop": "./lib/desktop.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build:vendor": "esbuild src/vendor-entry.ts --bundle --format=iife --outfile=lib/live2d-vendor.js --minify --target=es2020"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.1.5-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "optionalDependencies": {
+    "dsh-pet-live2d-desktop-darwin-arm64": "3.7.0",
+    "dsh-pet-live2d-desktop-win32-x64": "3.7.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10",
+    "pixi.js": "8.19.0",
+    "untitled-pixi-live2d-engine": "1.3.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/A8Chann/dsh-pet-live2d.git"
+  },
+  "homepage": "https://github.com/A8Chann/dsh-pet-live2d#readme",
+  "bugs": {
+    "url": "https://github.com/A8Chann/dsh-pet-live2d/issues"
+  }
+}
