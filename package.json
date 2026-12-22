@@ -1,6 +1,6 @@
 {
   "name": "dsh-pet-live2d-lan",
-  "version": "3.7.0-lan.1",
+  "version": "3.7.0-lan.2",
   "description": "Live2D 桌宠插件（联机版）：在 dsh-pet-live2d 基础上加入局域网/远程房间串门、聊天、互动与宠物气泡。",
   "icon": "./icon.png",
   "type": "module",
